@@ -1,11 +1,7 @@
-import { sayHello } from "./mutations/say-hello";
-import { helloQuery } from "./queries/hello-query";
+import * as Mutation from "./mutations";
+import * as Query from "./queries";
 
 export const resolvers = {
-  Query: {
-    helloQuery,
-  },
-  Mutation: {
-    sayHello,
-  },
+  Mutation,
+  Query,
 };
