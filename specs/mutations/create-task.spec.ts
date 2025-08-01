@@ -31,7 +31,7 @@ describe("createTask mutation", () => {
       description: "This is a valid task description",
       priority: 3,
       tags: ["work"],
-      userId: "123",
+      userId: "1",
       isDone: false,
     });
 
@@ -45,7 +45,7 @@ describe("createTask mutation", () => {
         description: "This is a valid task description",
         priority: 3,
         tags: ["work"],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -57,7 +57,7 @@ describe("createTask mutation", () => {
       description: "This is a valid task description",
       priority: 3,
       tags: ["work"],
-      userId: "123",
+      userId: "1",
       isDone: false,
     });
 
@@ -77,7 +77,7 @@ describe("createTask mutation", () => {
       description: "This task has no tags",
       priority: 1,
       tags: [],
-      userId: "123",
+      userId: "1",
       isDone: false,
     });
 
@@ -90,7 +90,7 @@ describe("createTask mutation", () => {
         taskName: "task without tags",
         description: "This task has no tags",
         priority: 1,
-        userId: "123",
+        userId: "1",
       },
     };
     
@@ -107,7 +107,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -139,7 +139,7 @@ describe("createTask mutation", () => {
         description: "Too short",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -155,7 +155,7 @@ describe("createTask mutation", () => {
         description: "Same text value",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -171,7 +171,7 @@ describe("createTask mutation", () => {
         description: "Valid description text",
         priority: 0,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -187,7 +187,7 @@ describe("createTask mutation", () => {
         description: "Valid description text",
         priority: 6,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -203,7 +203,7 @@ describe("createTask mutation", () => {
         description: "This description is valid",
         priority: 2,
         tags: ["a", "b", "c", "d", "e", "f"],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -221,7 +221,7 @@ describe("createTask mutation", () => {
         description: "This is a valid description",
         priority: 2,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -251,7 +251,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -278,7 +278,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -304,7 +304,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -328,7 +328,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -348,7 +348,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 
@@ -372,7 +372,7 @@ describe("createTask mutation", () => {
         description: "Valid description here",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
       },
     };
 

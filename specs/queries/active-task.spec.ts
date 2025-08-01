@@ -35,15 +35,15 @@ describe("getUserActiveTasksLists query", () => {
   it("should throw an error if user is not found", async () => {
     Task.findOne.mockResolvedValue(null);
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("User not found")
     );
 
-    expect(Task.findOne).toHaveBeenCalledWith({ userId: "123" });
+    expect(Task.findOne).toHaveBeenCalledWith({ userId: "1" });
   });
 
   it("should return active tasks sorted by priority and createdAt when user exists", async () => {
-    const mockUser = { _id: "user1", userId: "123" };
+    const mockUser = { _id: "user1", userId: "1" };
     const mockActiveTasks = [
       {
         _id: "task1",
@@ -51,7 +51,7 @@ describe("getUserActiveTasksLists query", () => {
         description: "This is a high priority task",
         priority: 5,
         tags: ["urgent"],
-        userId: "123",
+        userId: "1",
         isDone: false,
         createdAt: new Date("2023-01-01"),
       },
@@ -61,7 +61,7 @@ describe("getUserActiveTasksLists query", () => {
         description: "This is a medium priority task",
         priority: 3,
         tags: ["work"],
-        userId: "123",
+        userId: "1",
         isDone: false,
         createdAt: new Date("2023-01-02"),
       },
@@ -73,11 +73,11 @@ describe("getUserActiveTasksLists query", () => {
     Task.findOne.mockResolvedValue(mockUser);
     (Task.find as jest.Mock) = mockFind;
 
-    const result = await getUserActiveTasksLists({}, { userId: "123" });
+    const result = await getUserActiveTasksLists({}, { userId: "1" });
 
-    expect(Task.findOne).toHaveBeenCalledWith({ userId: "123" });
+    expect(Task.findOne).toHaveBeenCalledWith({ userId: "1" });
     expect(Task.find).toHaveBeenCalledWith({
-      userId: "123",
+      userId: "1",
       isDone: false,
     });
     expect(mockSort).toHaveBeenCalledWith({ priority: -1, createdAt: -1 });
@@ -85,7 +85,7 @@ describe("getUserActiveTasksLists query", () => {
   });
 
   it("should return empty array when user exists but has no active tasks", async () => {
-    const mockUser = { _id: "user1", userId: "123" };
+    const mockUser = { _id: "user1", userId: "1" };
     const emptyTasks: any[] = [];
 
     const mockSort = jest.fn().mockResolvedValue(emptyTasks);
@@ -94,17 +94,17 @@ describe("getUserActiveTasksLists query", () => {
     Task.findOne.mockResolvedValue(mockUser);
     (Task.find as jest.Mock) = mockFind;
 
-    const result = await getUserActiveTasksLists({}, { userId: "123" });
+    const result = await getUserActiveTasksLists({}, { userId: "1" });
 
     expect(result).toEqual([]);
     expect(Task.find).toHaveBeenCalledWith({
-      userId: "123",
+      userId: "1",
       isDone: false,
     });
   });
 
   it("should return only tasks with isDone: false", async () => {
-    const mockUser = { _id: "user1", userId: "123" };
+    const mockUser = { _id: "user1", userId: "1" };
     const mockActiveTasks = [
       {
         _id: "task1",
@@ -112,7 +112,7 @@ describe("getUserActiveTasksLists query", () => {
         description: "This task is not done",
         priority: 3,
         tags: [],
-        userId: "123",
+        userId: "1",
         isDone: false,
         createdAt: new Date(),
       },
@@ -124,10 +124,10 @@ describe("getUserActiveTasksLists query", () => {
     Task.findOne.mockResolvedValue(mockUser);
     (Task.find as jest.Mock) = mockFind;
 
-    const result = await getUserActiveTasksLists({}, { userId: "123" });
+    const result = await getUserActiveTasksLists({}, { userId: "1" });
 
     expect(Task.find).toHaveBeenCalledWith({
-      userId: "123",
+      userId: "1",
       isDone: false, 
     });
     expect(result).toEqual(mockActiveTasks);
@@ -136,20 +136,20 @@ describe("getUserActiveTasksLists query", () => {
   it("should handle Error instance during findOne", async () => {
     Task.findOne.mockRejectedValue(new Error("DB connection error"));
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("Failed to retrieve active tasks: DB connection error")
     );
   });
 
   it("should handle Error instance during find operation", async () => {
-    const mockUser = { _id: "user1", userId: "123" };
+    const mockUser = { _id: "user1", userId: "1" };
     Task.findOne.mockResolvedValue(mockUser);
 
     const mockSort = jest.fn().mockRejectedValue(new Error("Sort operation failed"));
     const mockFind = jest.fn().mockReturnValue({ sort: mockSort });
     (Task.find as jest.Mock) = mockFind;
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("Failed to retrieve active tasks: Sort operation failed")
     );
   });
@@ -157,7 +157,7 @@ describe("getUserActiveTasksLists query", () => {
   it("should handle non-Error unknown errors", async () => {
     Task.findOne.mockRejectedValue("String error");
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("Failed to retrieve active tasks: Unknown error")
     );
   });
@@ -165,7 +165,7 @@ describe("getUserActiveTasksLists query", () => {
   it("should handle null error", async () => {
     Task.findOne.mockRejectedValue(null);
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("Failed to retrieve active tasks: Unknown error")
     );
   });
@@ -173,7 +173,7 @@ describe("getUserActiveTasksLists query", () => {
   it("should handle undefined error", async () => {
     Task.findOne.mockRejectedValue(undefined);
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("Failed to retrieve active tasks: Unknown error")
     );
   });
@@ -181,13 +181,13 @@ describe("getUserActiveTasksLists query", () => {
   it("should handle object without message property", async () => {
     Task.findOne.mockRejectedValue({ code: 500, status: "error" });
 
-    await expect(getUserActiveTasksLists({}, { userId: "123" })).rejects.toThrow(
+    await expect(getUserActiveTasksLists({}, { userId: "1" })).rejects.toThrow(
       new GraphQLError("Failed to retrieve active tasks: Unknown error")
     );
   });
 
   it("should handle different user IDs correctly", async () => {
-    const mockUser = { _id: "user2", userId: "456" };
+    const mockUser = { _id: "user2", userId: "2" };
     const mockActiveTasks = [
       {
         _id: "task3",
@@ -195,7 +195,7 @@ describe("getUserActiveTasksLists query", () => {
         description: "This belongs to user 456",
         priority: 2,
         tags: ["personal"],
-        userId: "456",
+        userId: "2",
         isDone: false,
         createdAt: new Date(),
       },
@@ -207,11 +207,11 @@ describe("getUserActiveTasksLists query", () => {
     Task.findOne.mockResolvedValue(mockUser);
     (Task.find as jest.Mock) = mockFind;
 
-    const result = await getUserActiveTasksLists({}, { userId: "456" });
+    const result = await getUserActiveTasksLists({}, { userId: "2" });
 
-    expect(Task.findOne).toHaveBeenCalledWith({ userId: "456" });
+    expect(Task.findOne).toHaveBeenCalledWith({ userId: "2" });
     expect(Task.find).toHaveBeenCalledWith({
-      userId: "456",
+      userId: "2",
       isDone: false,
     });
     expect(result).toEqual(mockActiveTasks);
